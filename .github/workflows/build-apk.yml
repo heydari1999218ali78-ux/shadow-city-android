@@ -25,12 +25,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: false
-
-      - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses
+        uses: android-actions/setup-android@v4
 
       - name: Install Android SDK
         run: |
@@ -40,7 +35,7 @@ jobs:
         run: |
           unzip -q SHADOW_CITY_Android_Project.zip -d extracted
           echo "Project folders:"
-          find extracted -maxdepth 3 -type f \( -name "gradlew" -o -name "settings.gradle*" \)
+          find extracted -maxdepth 4 -type f \( -name "gradlew" -o -name "settings.gradle*" \)
 
       - name: Build APK
         working-directory: extracted/shadowcity_android
